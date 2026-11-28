@@ -83,3 +83,27 @@
 @media (prefers-reduced-motion: reduce) {
   .to-top, .button, .explore-links__grid a::after { transition: none; }
 }
+
+/* Leadership and Founder pages: compact phone layout */
+@media (max-width: 720px) {
+  .leadership-card { min-height: 0; }
+  .leadership-page .leadership-card__identity { min-height: 0; padding: 24px 20px 46px; }
+  .leadership-page .leadership-card__portrait { width: 140px; }
+  .leadership-page .leadership-card__copy { padding: 24px 20px 26px; }
+  .leadership-commitments__grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .leadership-commitments__grid article { min-height: 0; padding: 18px 16px; }
+  .leadership-commitments__grid h3 { margin-top: 10px; font-size: 1.05rem; }
+  .leadership-evidence__pillars li { min-height: 0; padding: 12px 14px; }
+
+  .founder-profile-hero__visual { min-height: 0; }
+  .profile-experience__card { min-height: 0; padding: 24px 22px; }
+  .profile-experience__card h3 { margin-top: 16px; }
+  .profile-experience__icon { width: 54px; height: 54px; margin-top: 14px; border-radius: 16px; }
+  .profile-education__pillars { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .profile-education__pillars span { min-height: 0; padding: 14px 16px; }
+  .profile-stats { gap: 12px; }
+  .profile-stat { min-height: 0; padding: 24px 22px; }
+  .profile-principle, .profile-principle:nth-child(4), .profile-principle:nth-child(5) { min-height: 0; padding: 22px 20px; }
+  .profile-faith__values { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .profile-faith__values span { min-height: 0; padding: 14px 12px; }
+}
