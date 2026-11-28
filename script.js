@@ -8,6 +8,11 @@ if (!document.querySelector('link[data-irf-enhancements]')) {
   enhancementStyles.dataset.irfEnhancements = 'true';
   document.head.appendChild(enhancementStyles);
 }
+// Keep the final polish and image layers after the enhancements layer so they win.
+['ui-polish.css', 'img-opt.css'].forEach((file) => {
+  const link = document.querySelector(`link[rel="stylesheet"][href*="${file}"]`);
+  if (link) document.head.appendChild(link);
+});
 
 const header = document.querySelector('[data-header]');
 const nav = document.querySelector('[data-nav]');
@@ -172,4 +177,23 @@ websiteForms.forEach(({ selector, status, subject, fields }) => {
     });
   }, { rootMargin: '600px 0px' });
   targets.forEach((el) => observer.observe(el));
+})();
+
+// Back-to-top button on longer pages.
+(() => {
+  if (document.body.scrollHeight < window.innerHeight * 2.5) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'to-top';
+  button.setAttribute('aria-label', 'Back to top');
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+  button.addEventListener('click', () => {
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    document.querySelector('.skip-link')?.focus({ preventScroll: true });
+  });
+  document.body.append(button);
+  const toggle = () => button.classList.toggle('is-visible', window.scrollY > window.innerHeight * 1.2);
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle();
 })();
