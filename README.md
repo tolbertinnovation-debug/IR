@@ -24,6 +24,7 @@ Responsive multi-page website for ImpactReach Foundation, a Liberian humanitaria
 - Email-based inquiry forms that do not store visitor information
 - Verified-information notices for impact, partnerships, stories, programs, and giving
 - Basic SEO and social-sharing metadata
+- Website assistant (chat box) on every page, answered by Grandpa AI through a small relay (see `chatbot/README.md`)
 
 ## Logo asset
 

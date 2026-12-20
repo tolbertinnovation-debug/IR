@@ -8,6 +8,19 @@ if (!document.querySelector('link[data-irf-enhancements]')) {
   enhancementStyles.dataset.irfEnhancements = 'true';
   document.head.appendChild(enhancementStyles);
 }
+// Website assistant (chat box) on every page.
+if (!document.querySelector('script[data-irf-chat]')) {
+  const base = document.currentScript.src;
+  const chatStyles = document.createElement('link');
+  chatStyles.rel = 'stylesheet';
+  chatStyles.href = new URL('chatbot.css?v=20261220-1', base).href;
+  document.head.appendChild(chatStyles);
+  const chatScript = document.createElement('script');
+  chatScript.src = new URL('chatbot.js?v=20261220-1', base).href;
+  chatScript.defer = true;
+  chatScript.dataset.irfChat = 'true';
+  document.head.appendChild(chatScript);
+}
 // Keep the final polish and image layers after the enhancements layer so they win.
 ['ui-polish.css', 'img-opt.css'].forEach((file) => {
   const link = document.querySelector(`link[rel="stylesheet"][href*="${file}"]`);

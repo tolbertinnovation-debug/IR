@@ -1,0 +1,6 @@
+{
+  "name": "irf-website-assistant",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
