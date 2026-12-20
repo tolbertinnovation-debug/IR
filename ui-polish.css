@@ -229,3 +229,84 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .faq-facts__grid article { padding: 22px; }
   .faq-facts__grid strong { margin-top: 14px; }
 }
+
+/* ===== Inner pages: size text cards to their content =====
+   Many cards had fixed minimum heights (230–410px) that left large blank
+   gaps between the icon and the text. Cards in a row still match heights
+   because grid rows stretch them. */
+.values__grid article,
+.program-process__grid li,
+.impact-pathway__grid li,
+.outcome-areas__grid article, .outcome-areas__grid article:last-child,
+.child-principles__grid article, .child-principles__grid article:last-child,
+.partner-types__grid article,
+.partner-process__grid li,
+.story-categories__grid article,
+.inquiry-guidance__grid article,
+.contact-location__card,
+.support-ways__grid article,
+.profile-experience__card,
+.profile-principle, .profile-principle:nth-child(4), .profile-principle:nth-child(5),
+.leadership-commitments__grid article,
+.credit-card,
+.gp-objectives__grid li { min-height: 0; }
+
+/* Keep breathing room where text used to be pushed down by an auto margin */
+.impact-pathway__grid li, .child-principles__grid article, .partner-types__grid article,
+.support-ways__grid article, .inquiry-guidance__grid article, .profile-experience__card,
+.profile-principle, .leadership-commitments__grid article, .credit-card { gap: 6px; }
+.impact-pathway__grid li > :is(h3, strong), .child-principles__grid article > h3,
+.partner-types__grid article > h3, .support-ways__grid article > h3,
+.inquiry-guidance__grid article > h3, .profile-experience__card > h3,
+.profile-principle > h3, .leadership-commitments__grid article > h3, .credit-card > h3 { margin-top: 18px; }
+.support-ways__grid article > a:last-child, .partner-types__grid article > a:last-child,
+.child-principles__grid article > a:last-child { margin-top: auto; padding-top: 14px; }
+
+/* Shorter decorative panels */
+.purpose-card { min-height: 330px; }
+.profile-stat { min-height: 220px; }
+.reporting__card { min-height: 400px; }
+.story-ready__visual { min-height: 420px; }
+.safeguarding__shield { min-height: 320px; }
+
+/* About page founder photo: a true circle instead of a stretched oval */
+.founder__visual picture { width: min(82%, 380px); }
+.founder__visual .founder__portrait { height: auto; }
+
+@media (max-width: 720px) {
+  .purpose-card { min-height: 0; padding-top: 72px; }
+  .profile-stat { min-height: 0; }
+  .reporting__card { min-height: 300px; }
+  .story-ready__visual { min-height: 320px; }
+  .safeguarding__shield { min-height: 240px; }
+  .founder__visual { min-height: 0; padding-block: 36px; }
+  .values__grid, .outcome-areas__grid, .story-categories__grid, .program-process__grid,
+  .partner-process__grid, .impact-pathway__grid { gap: 12px; }
+  .values__grid article, .outcome-areas__grid article, .story-categories__grid article,
+  .program-process__grid li, .partner-process__grid li, .impact-pathway__grid li,
+  .child-principles__grid article, .partner-types__grid article, .support-ways__grid article,
+  .inquiry-guidance__grid article, .credit-card { padding: 22px 20px; }
+}
+.values__grid h3 { margin-top: 22px; }
+
+@media (max-width: 720px) {
+  .values__grid { grid-template-columns: 1fr 1fr; }
+  .values__grid h3 { margin-top: 12px; font-size: 1.08rem; }
+  .values__grid p { font-size: .82rem; }
+  /* Smaller icon tiles so stacked cards take less height */
+  .support-ways__icon, .child-principles__icon, .partner-types__icon,
+  .impact-pathway__icon, .profile-experience__icon { width: 46px; height: 46px; border-radius: 14px; }
+  .support-ways__icon svg, .child-principles__icon svg, .partner-types__icon svg,
+  .impact-pathway__icon svg, .profile-experience__icon svg { width: 24px; }
+  .support-ways__grid article > h3, .child-principles__grid article > h3, .partner-types__grid article > h3,
+  .impact-pathway__grid li > h3, .profile-experience__card > h3 { margin-top: 12px; }
+}
+
+/* Flagship pages: closing buttons stack as one even group */
+@media (min-width: 721px) {
+  .fi-connect-actions { flex-direction: column; flex-wrap: nowrap; min-width: 220px; }
+  .fi-connect-actions .button { justify-content: center; }
+}
+
+/* Founder page: no pale square behind the round portrait on phones */
+.founder-profile-hero__portrait > picture { border-radius: 50%; overflow: hidden; }
