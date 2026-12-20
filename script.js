@@ -20,6 +20,17 @@ const navToggle = document.querySelector('[data-nav-toggle]');
 const navLinks = [...document.querySelectorAll('.primary-nav a[href^="#"]')];
 const sections = [...document.querySelectorAll('main section[id]')];
 
+// Keep a Donate button visible in the header on phones and tablets, where the
+// main navigation is collapsed behind the menu button.
+(() => {
+  const navDonate = document.querySelector('.primary-nav .nav-support');
+  if (!navDonate || !navToggle || document.querySelector('.header-donate')) return;
+  const donate = navDonate.cloneNode(true);
+  donate.classList.remove('nav-support');
+  donate.classList.add('header-donate');
+  navToggle.before(donate);
+})();
+
 const updateMobileNavOffset = () => {
   if (!header) return;
   const headerBottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
